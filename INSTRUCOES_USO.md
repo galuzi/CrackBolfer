@@ -173,14 +173,6 @@ CrackBolfer.WebPanel.exe
 - Verifique conexões ativas
 - Mantenha backup das configurações
 
-## 📞 Suporte
-
-Para dúvidas técnicas ou problemas:
-1. Verifique os logs do sistema
-2. Consulte a documentação
-3. Teste em ambiente isolado
-4. Mantenha o sistema atualizado
-
 ## 🎯 Casos de Uso Comuns
 
 ### 🧪 **Testes de Penetração**
@@ -195,7 +187,7 @@ Para dúvidas técnicas ou problemas:
 3. Teste configurações de segurança
 4. Identifique vulnerabilidades
 
-### 🎓 **Estudos de Red Team**
+### 🎓 **Estudos**
 1. Simule ataques controlados
 2. Teste técnicas de evasão
 3. Pratique limpeza de rastros
@@ -203,4 +195,8 @@ Para dúvidas técnicas ou problemas:
 
 ---
 
-Este software é para **ESTUDOS** em segurança cibernética. Use com responsabilidade e sempre em suas próprias máquinas.
+## ⚠️ Avisos
+
+*Este repositório ainda apresenta alguns erros e comandos que não estão funcionando corretamente, mas estou trabalhando para corrigir. Você também pode utilizá-lo como base para desenvolver o seu próprio projeto. Além disso, estou desenvolvendo um kernel paralelamente. :3*
+
+**Software é para {ESTUDO} em segurança cibernética.**
