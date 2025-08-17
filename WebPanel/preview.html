@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrackBolfer - Painel de Controle</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 40px;
+            background: linear-gradient(135deg, #111111 0%, #1a1a1a 100%);
+            border: 1px solid #333333;
+            border-radius: 20px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.5),
+                0 8px 16px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00ff88, #00d4ff, #ff0080, #00ff88);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            color: #a0aec0;
+            font-weight: 400;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 24px;
+            height: calc(100vh - 200px);
+        }
+
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .panel {
+            background: linear-gradient(135deg, #111111 0%, #1a1a1a 100%);
+            border: 1px solid #333333;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.5),
+                0 8px 16px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .panel:hover {
+            transform: translateY(-2px);
+            border-color: #00ff88;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.6),
+                0 0 20px rgba(0, 255, 136, 0.1);
+        }
+
+        .panel h3 {
+            color: #00ff88;
+            margin-bottom: 24px;
+            font-size: 1.4em;
+            text-align: center;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .panel h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #00ff88, #00d4ff);
+            border-radius: 1px;
+        }
+
+        .connection-panel {
+            background: linear-gradient(135deg, #0a0a0a 0%, #111111 100%);
+            border: 1px solid #00d4ff;
+        }
+
+        .connection-panel h3 {
+            color: #00d4ff;
+        }
+
+        .connection-panel h3::after {
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #a0aec0;
+            font-weight: 500;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #333333;
+            border-radius: 12px;
+            background: #1a1a1a;
+            color: #e2e8f0;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 
+                0 0 0 3px rgba(0, 255, 136, 0.1),
+                inset 0 2px 4px rgba(0, 0, 0, 0.3);
+            background: #222222;
+        }
+
+        .form-group input::placeholder {
+            color: #666666;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            color: #000000;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff4757, #ff3742);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00ff88, #00d4aa);
+            color: #000000;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ffa502, #ff6348);
+            color: #000000;
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #a55eea, #8854d0);
+            color: white;
+        }
+
+        .btn-gray {
+            background: linear-gradient(135deg, #636e72, #2d3436);
+            color: white;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .button-row .btn {
+            flex: 1;
+            padding: 12px 16px;
+            font-size: 12px;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .button-grid .btn {
+            padding: 10px 8px;
+            font-size: 11px;
+        }
+
+        .advanced-panel {
+            max-height: 520px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #00ff88 #1a1a1a;
+        }
+
+        .advanced-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .advanced-panel::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-radius: 3px;
+        }
+
+        .advanced-panel::-webkit-scrollbar-thumb {
+            background: #00ff88;
+            border-radius: 3px;
+        }
+
+        .advanced-panel::-webkit-scrollbar-thumb:hover {
+            background: #00d4aa;
+        }
+
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .screen-display {
+            background: linear-gradient(135deg, #000000 0%, #111111 100%);
+            border: 1px solid #333333;
+            border-radius: 16px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.6),
+                0 8px 16px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screen-display::before {
+            content: "🖥️ Terminal Hacker";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5em;
+            color: #00ff88;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .screen-display::after {
+            content: "Clique para controle remoto";
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1em;
+            color: #a0aec0;
+            font-family: 'Inter', sans-serif;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid #333333;
+        }
+
+        .log-panel {
+            background: linear-gradient(135deg, #111111 0%, #1a1a1a 100%);
+            border: 1px solid #333333;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.5),
+                0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .log-panel h3 {
+            color: #00ff88;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .log-panel h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #00ff88, #00d4ff);
+            border-radius: 1px;
+        }
+
+        .log-content {
+            background: #000000;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 20px;
+            height: 160px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .log-entry {
+            color: #00ff88;
+            margin-bottom: 8px;
+            padding: 4px 0;
+            border-left: 3px solid transparent;
+            padding-left: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .log-entry:hover {
+            background: rgba(0, 255, 136, 0.1);
+            border-left-color: #00ff88;
+            padding-left: 16px;
+        }
+
+        .log-entry.error {
+            color: #ff4757;
+            border-left-color: #ff4757;
+        }
+
+        .log-entry.warning {
+            color: #ffa502;
+            border-left-color: #ffa502;
+        }
+
+        .log-entry.info {
+            color: #00d4ff;
+            border-left-color: #00d4ff;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 12px;
+            box-shadow: 0 0 8px currentColor;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .status-connected {
+            background: #00ff88;
+            color: #00ff88;
+        }
+
+        .status-disconnected {
+            background: #ff4757;
+            color: #ff4757;
+        }
+
+        .floating-info {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: linear-gradient(135deg, #111111 0%, #1a1a1a 100%);
+            backdrop-filter: blur(20px);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.6),
+                0 8px 16px rgba(0, 0, 0, 0.4);
+            border: 1px solid #333333;
+            z-index: 1000;
+            max-width: 320px;
+            transition: all 0.3s ease;
+        }
+
+        .floating-info:hover {
+            transform: translateY(-2px);
+            border-color: #00ff88;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.7),
+                0 0 20px rgba(0, 255, 136, 0.1);
+        }
+
+        .floating-info h4 {
+            color: #00ff88;
+            margin-bottom: 16px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .floating-info h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: linear-gradient(90deg, #00ff88, #00d4ff);
+            border-radius: 1px;
+        }
+
+        .floating-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .floating-info li {
+            margin: 8px 0;
+            color: #a0aec0;
+            font-size: 12px;
+            font-family: 'Inter', sans-serif;
+            padding: 6px 0;
+            border-left: 2px solid transparent;
+            padding-left: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .floating-info li:hover {
+            color: #00ff88;
+            border-left-color: #00ff88;
+            padding-left: 16px;
+            transform: translateX(4px);
+        }
+
+        .section-title {
+            color: #00d4ff;
+            margin: 24px 0 16px 0;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 25px;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            border-radius: 1px;
+        }
+
+        .select-styled {
+            width: 100%;
+            padding: 12px 16px;
+            margin-top: 8px;
+            background: #1a1a1a;
+            color: #e2e8f0;
+            border: 2px solid #333333;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .select-styled:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.1);
+        }
+
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+            }
+            
+            .left-panel {
+                order: 2;
+            }
+            
+            .right-panel {
+                order: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 CrackBolfer</h1>
+            <p>Painel de Controle Remoto Avançado</p>
+        </div>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <!-- Painel de Conexão -->
+                <div class="panel connection-panel">
+                    <h3>🔌 Conexão</h3>
+                    <div class="form-group">
+                        <label>Endereço IP</label>
+                        <input type="text" value="127.0.0.1" placeholder="Digite o IP">
+                    </div>
+                    <div class="form-group">
+                        <label>Porta</label>
+                        <input type="text" value="8888" placeholder="Digite a porta">
+                    </div>
+                    <div class="button-row">
+                        <button class="btn btn-primary">🔗 Conectar</button>
+                        <button class="btn btn-danger" disabled>❌ Desconectar</button>
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <span class="status-indicator status-disconnected"></span>
+                        <span style="color: #a0aec0; font-weight: 500;">Desconectado</span>
+                    </div>
+                </div>
+
+                <!-- Controles Básicos -->
+                <div class="panel">
+                    <h3>🎮 Controles</h3>
+                    <div class="button-row">
+                        <button class="btn btn-primary">📺 Capturar Tela</button>
+                        <button class="btn btn-warning">🧹 Executar Bypass</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Comando do Sistema</label>
+                        <input type="text" value="cmd" placeholder="Digite o comando">
+                    </div>
+                    <button class="btn btn-success" style="width: 100%;">▶️ Executar</button>
+                    
+                    <div style="margin-top: 20px;">
+                        <label>Tipo de Bypass</label>
+                        <select class="select-styled">
+                            <option>ClearAllTraces</option>
+                            <option>ClearEventLogs</option>
+                            <option>ClearTempFiles</option>
+                            <option>ClearRecentFiles</option>
+                            <option>ClearBrowserHistory</option>
+                            <option>ClearWindowsLogs</option>
+                            <option>ClearRegistryTraces</option>
+                            <option>ClearNetworkTraces</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Operações Avançadas -->
+                <div class="panel advanced-panel">
+                    <h3>🔧 Operações Avançadas</h3>
+                    
+                    <div class="section-title">🖥️ Controle do Sistema</div>
+                    <div class="button-grid">
+                        <button class="btn btn-success">📁 Criar Pastas</button>
+                        <button class="btn btn-danger">⏻ Desligar PC</button>
+                        <button class="btn btn-warning">🔄 Reiniciar</button>
+                    </div>
+                    <div class="button-grid">
+                        <button class="btn btn-danger">🔒 Bloquear</button>
+                        <button class="btn btn-purple">📸 Screenshot</button>
+                        <button class="btn btn-warning">🗑️ Limpar</button>
+                    </div>
+
+                    <div class="section-title">💀 Controle de Processos</div>
+                    <div class="button-grid">
+                        <button class="btn btn-danger">💀 Matar Explorer</button>
+                        <button class="btn btn-success">🚀 Iniciar Explorer</button>
+                        <button class="btn btn-danger">🔥 Desativar Firewall</button>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label>Nome do Processo</label>
+                        <input type="text" value="notepad" placeholder="Digite o nome">
+                    </div>
+                    <div class="button-row">
+                        <button class="btn btn-danger">💀 Matar Processo</button>
+                        <button class="btn btn-success">🚀 Iniciar Processo</button>
+                    </div>
+
+                    <div class="section-title">🎨 Controle de Interface</div>
+                    <div class="button-grid">
+                        <button class="btn btn-gray">🙈 Ocultar Barra</button>
+                        <button class="btn btn-success">👁️ Mostrar Barra</button>
+                        <button class="btn btn-purple">🖼️ Mudar Papel</button>
+                    </div>
+
+                    <div class="section-title">⚠️ Controle de Segurança</div>
+                    <div class="button-grid">
+                        <button class="btn btn-danger">⚠️ Desativar UAC</button>
+                        <button class="btn btn-success">✅ Ativar UAC</button>
+                        <button class="btn btn-danger">🛡️ Desativar Defender</button>
+                    </div>
+
+                    <div class="section-title">👤 Gestão de Sistema</div>
+                    <div class="form-group">
+                        <label>Novo Usuário</label>
+                        <input type="text" value="hacker" placeholder="Usuário">
+                    </div>
+                    <div class="form-group">
+                        <label>Senha</label>
+                        <input type="password" value="123456" placeholder="Senha">
+                    </div>
+                    <button class="btn btn-success" style="width: 100%; margin-bottom: 20px;">👤 Criar Usuário</button>
+                    
+                    <div class="form-group">
+                        <label>Nome do Serviço</label>
+                        <input type="text" value="Spooler" placeholder="Nome do serviço">
+                    </div>
+                    <button class="btn btn-success" style="width: 100%;">🔧 Instalar Serviço</button>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <!-- Display da Tela -->
+                <div class="screen-display">
+                    <!-- Conteúdo da tela será exibido aqui -->
+                </div>
+
+                <!-- Painel de Logs -->
+                <div class="log-panel">
+                    <h3>📋 Logs do Sistema</h3>
+                    <div class="log-content">
+                        <div class="log-entry info">[14:30:15] Painel de controle inicializado</div>
+                        <div class="log-entry info">[14:30:16] Aguardando conexão com cliente...</div>
+                        <div class="log-entry warning">[14:30:20] Tentativa de conexão com 127.0.0.1:8888</div>
+                        <div class="log-entry error">[14:30:21] Falha na conexão: Cliente não encontrado</div>
+                        <div class="log-entry info">[14:30:25] Verificando status da conexão...</div>
+                        <div class="log-entry info">[14:30:30] Sistema pronto para operações</div>
+                        <div class="log-entry warning">[14:30:35] Monitorando processos do sistema...</div>
+                        <div class="log-entry info">[14:30:40] Bypass system ativo e funcionando</div>
+                        <div class="log-entry info">[14:30:45] Controles remotos habilitados</div>
+                        <div class="log-entry info">[14:30:50] Interface de usuário carregada</div>
+                        <div class="log-entry info">[14:30:55] Sistema de logs funcionando perfeitamente</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Informações Flutuantes -->
+    <div class="floating-info">
+        <h4>🎯 Funcionalidades</h4>
+        <ul>
+            <li>📁 Criar pastas na área de trabalho</li>
+            <li>⏻ Desligar/Reiniciar PC remoto</li>
+            <li>💀 Controle total de processos</li>
+            <li>🧹 Sistema de bypass avançado</li>
+            <li>🎨 Controle de interface</li>
+            <li>⚠️ Controle de segurança</li>
+            <li>👤 Gestão de usuários</li>
+            <li>🔧 Instalação de serviços</li>
+        </ul>
+    </div>
+
+    <script>
+        // Simulação de interatividade
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.btn');
+            const statusIndicator = document.querySelector('.status-indicator');
+            const statusText = document.querySelector('.status-indicator + span');
+            const connectBtn = document.querySelector('.btn-primary');
+            const disconnectBtn = document.querySelector('.btn-danger');
+
+            // Simular conexão
+            connectBtn.addEventListener('click', function() {
+                statusIndicator.className = 'status-indicator status-connected';
+                statusText.textContent = 'Conectado';
+                connectBtn.disabled = true;
+                disconnectBtn.disabled = false;
+                
+                // Habilitar todos os botões
+                buttons.forEach(btn => {
+                    if (btn !== connectBtn && btn !== disconnectBtn) {
+                        btn.disabled = false;
+                    }
+                });
+
+                // Adicionar log de conexão
+                addLog('Conexão estabelecida com sucesso!', 'info');
+            });
+
+            // Simular desconexão
+            disconnectBtn.addEventListener('click', function() {
+                statusIndicator.className = 'status-indicator status-disconnected';
+                statusText.textContent = 'Desconectado';
+                connectBtn.disabled = false;
+                disconnectBtn.disabled = true;
+                
+                // Desabilitar todos os botões
+                buttons.forEach(btn => {
+                    if (btn !== connectBtn && btn !== disconnectBtn) {
+                        btn.disabled = true;
+                    }
+                });
+
+                addLog('Conexão encerrada.', 'warning');
+            });
+
+            // Efeitos de hover nos botões
+            buttons.forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px) scale(1.02)';
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Função para adicionar logs
+            function addLog(message, type = 'info') {
+                const logContent = document.querySelector('.log-content');
+                const timestamp = new Date().toLocaleTimeString();
+                const logEntry = document.createElement('div');
+                logEntry.className = `log-entry ${type}`;
+                logEntry.textContent = `[${timestamp}] ${message}`;
+                
+                logContent.appendChild(logEntry);
+                logContent.scrollTop = logContent.scrollHeight;
+                
+                // Manter apenas os últimos 20 logs
+                if (logContent.children.length > 20) {
+                    logContent.removeChild(logContent.firstChild);
+                }
+            }
+
+            // Simular logs em tempo real
+            setInterval(() => {
+                const messages = [
+                    'Sistema monitorando processos...',
+                    'Verificando integridade do sistema...',
+                    'Bypass system ativo...',
+                    'Controles remotos funcionando...',
+                    'Interface operacional...'
+                ];
+                
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                addLog(randomMessage, 'info');
+            }, 8000);
+
+            // Efeito suave nos botões
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

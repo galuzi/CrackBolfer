@@ -1,0 +1,12 @@
+C:\Users\Galuzi\Desktop\CrackBolfer\Shared\bin\Debug\net6.0\CrackBolfer.Shared.deps.json
+C:\Users\Galuzi\Desktop\CrackBolfer\Shared\bin\Debug\net6.0\CrackBolfer.Shared.dll
+C:\Users\Galuzi\Desktop\CrackBolfer\Shared\bin\Debug\net6.0\CrackBolfer.Shared.pdb
+C:\Users\Galuzi\Desktop\CrackBolfer\Shared\obj\Debug\net6.0\CrackBolfer.Shared.csproj.AssemblyReference.cache
+C:\Users\Galuzi\Desktop\CrackBolfer\Shared\obj\Debug\net6.0\CrackBolfer.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Galuzi\Desktop\CrackBolfer\Shared\obj\Debug\net6.0\CrackBolfer.Shared.AssemblyInfoInputs.cache
+C:\Users\Galuzi\Desktop\CrackBolfer\Shared\obj\Debug\net6.0\CrackBolfer.Shared.AssemblyInfo.cs
+C:\Users\Galuzi\Desktop\CrackBolfer\Shared\obj\Debug\net6.0\CrackBolfer.Shared.csproj.CoreCompileInputs.cache
+C:\Users\Galuzi\Desktop\CrackBolfer\Shared\obj\Debug\net6.0\CrackBolfer.Shared.dll
+C:\Users\Galuzi\Desktop\CrackBolfer\Shared\obj\Debug\net6.0\refint\CrackBolfer.Shared.dll
+C:\Users\Galuzi\Desktop\CrackBolfer\Shared\obj\Debug\net6.0\CrackBolfer.Shared.pdb
+C:\Users\Galuzi\Desktop\CrackBolfer\Shared\obj\Debug\net6.0\ref\CrackBolfer.Shared.dll

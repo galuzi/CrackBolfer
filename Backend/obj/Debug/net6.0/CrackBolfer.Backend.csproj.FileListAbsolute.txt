@@ -1,0 +1,7 @@
+C:\Users\Galuzi\Desktop\CrackBolfer\Backend\obj\Debug\net6.0\CrackBolfer.Backend.csproj.AssemblyReference.cache
+C:\Users\Galuzi\Desktop\CrackBolfer\Backend\obj\Debug\net6.0\rpswa.dswa.cache.json
+C:\Users\Galuzi\Desktop\CrackBolfer\Backend\obj\Debug\net6.0\CrackBolfer.Backend.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Galuzi\Desktop\CrackBolfer\Backend\obj\Debug\net6.0\CrackBolfer.Backend.AssemblyInfoInputs.cache
+C:\Users\Galuzi\Desktop\CrackBolfer\Backend\obj\Debug\net6.0\CrackBolfer.Backend.AssemblyInfo.cs
+C:\Users\Galuzi\Desktop\CrackBolfer\Backend\obj\Debug\net6.0\CrackBolfer.Backend.csproj.CoreCompileInputs.cache
+C:\Users\Galuzi\Desktop\CrackBolfer\Backend\obj\Debug\net6.0\CrackBolfer.Backend.MvcApplicationPartsAssemblyInfo.cache
